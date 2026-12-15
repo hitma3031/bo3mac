@@ -25,6 +25,10 @@
 
 <br>
 
+> [!NOTE]
+> **Fork of [mawlicious/bo3mac](https://github.com/mawlicious/bo3mac)** (MIT). All credit for the recompiler and Metal renderer goes to the original author.
+> This fork adds a dedicated **M5 / M6+ base** auto-tune profile (native up to 1080p, MetalFX 90% at 1440p, 85% at 4K/Retina).
+
 > [!IMPORTANT]
 > **Ownership & Legal Notice: Zero Game Files Distributed**
 > You **must own Call of Duty: Black Ops III on Steam** and have the macOS Steam version installed. This repository contains **zero copyrighted Activision, Treyarch, or Aspyr binaries, shaders, or assets**. `./install.sh` verifies your own Steam executable by SHA-256 and compiles a native ARM64 app locally on your Mac without modifying a single file inside Steam.
@@ -176,7 +180,8 @@ Settings are shared between `BO3 Mac.app` and the in-game overlay at `~/Library/
 | **M2 / M3 Base** (8–10c GPU) | Targeted | MetalFX 80% | MetalFX 75% | MetalFX 70% | **On** | 2 |
 | **M1–M4 Pro** (14–20c GPU) | Targeted | Native 100% | Native 100% | MetalFX 85% | **On** (M2+) | 2 |
 | **Max / Ultra** (24–80+c GPU) | Targeted | Native 100% | Native 100% | Native 100% | Off | 2 |
-| **M5+ Base & Pro** | Targeted | Native 100% | Native 100% | MetalFX 85% | **On** | 2 |
+| **M5+ Base** (10c GPU) | Targeted (fork profile) | Native 100% | MetalFX 90% | MetalFX 85% | **On** | 2 |
+| **M5+ Pro** | Targeted | Native 100% | Native 100% | MetalFX 85% | **On** | 2 |
 
 > **Intel Mac user?** `bo3mac` is ARM64-only. For Intel Macs (or if you prefer launching directly through Steam under Rosetta 2), see **[BO3MacFix-mawlicious](https://github.com/mawlicious/BO3MacFix-mawlicious)**.
 

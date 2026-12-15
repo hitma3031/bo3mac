@@ -144,9 +144,10 @@ static HardwareInfo probe_hardware() {
         hw.rec_lossy = hw.apple8_plus;
         hw.profile_label = gpu + " — MetalFX " + std::to_string(hw.rec_scale) + "% + Lossy RT";
     } else {
-        hw.rec_scale = is_hi_res ? 85u : 100u;
+        // M5 / M6+ base: keep in sync with compute_recommended_profile() in metal/settings_mac.mm
+        hw.rec_scale = is_hi_res ? 85u : (is_1440p ? 90u : 100u);
         hw.rec_lossy = hw.apple8_plus;
-        hw.profile_label = gpu + (hw.rec_scale < 100 ? " — MetalFX 85%" : " — Native");
+        hw.profile_label = gpu + (hw.rec_scale < 100 ? (" — MetalFX " + std::to_string(hw.rec_scale) + "%") : " — Native");
     }
     if (!hw.metalfx_supported) hw.rec_scale = 100;
     return hw;

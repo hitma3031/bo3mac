@@ -115,10 +115,11 @@ static Bo3RecommendedProfile compute_recommended_profile(const std::string &gpu,
             ? (" (MetalFX " + std::to_string(p.render_scale) + "% + Lossy RT)")
             : " (Native + Lossy RT)");
     } else {
-        // Future Apple Silicon (M5 / M6+ base)
-        p.render_scale = (metalfx_ok && is_hi_res) ? 85u : 100u;
+        // M5 / M6+ base: stronger GPU than M4 base, so keep native up to 1080p,
+        // a light 90% MetalFX pass at 1440p and 85% at 4K/Retina-class panels.
+        p.render_scale = metalfx_ok ? (is_hi_res ? 85u : (is_1440p ? 90u : 100u)) : 100u;
         p.lossy_rt = apple8_plus;
-        p.label = gpu + (p.render_scale < 100 ? " (MetalFX 85%)" : " (Native)");
+        p.label = gpu + (p.render_scale < 100 ? (" (MetalFX " + std::to_string(p.render_scale) + "%)") : " (Native)");
     }
     return p;
 }
